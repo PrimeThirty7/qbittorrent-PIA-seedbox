@@ -578,7 +578,6 @@ main() {
 
     log "Waiting for WebUI credentials..."
     log "This can take some time as we need to wait for VPN to be established."
-    log "..."
     for ((i=1; i<=500; i++)); do
         if [[ -f "$SUPERVISORD_LOG" ]]; then
             NEW_STARTUP_LOG=$(tail -n +"$((STARTUP_LOG_LINES + 1))" "$SUPERVISORD_LOG")

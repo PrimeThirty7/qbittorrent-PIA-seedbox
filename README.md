@@ -1,6 +1,6 @@
 # qbittorrent-PIA-seedbox Deployement Script
 
-This script has been written for Debian or Ubuntu based virtual hosts running on an Unraid server. It uses the excellent https://github.com/binhex/arch-qbittorrentvpn and aims to simplify deployement including PIA VPN access.
+This script has been written for Debian or Ubuntu based virtual hosts running on an Unraid server. It uses the excellent https://github.com/binhex/arch-qbittorrentvpn and aims to simplify deployement including PIA VPN access. Using a dedicated VM rather than docker provides an easy approach to avoid configuration clashes between multiple docker images, all be it with slightly higher overhead.
 
 ## Requirements
 As this is a specific tool, it does make some assumptions and has requirements.

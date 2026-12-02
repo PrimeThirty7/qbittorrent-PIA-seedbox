@@ -1,0 +1,7 @@
+# Environment and credentials
+.env
+.env.*
+*.key
+*.pem
+*.secret
+/secrets/

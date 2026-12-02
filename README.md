@@ -33,7 +33,7 @@ The main deploy-seedbox.sh when executed by root or sudo will proceed through th
 * Verifies the OVPN configuration.
 * Generates a sys-init file to start the seedbox deployment at boot.
 * Invokes the seedbox startup process.
-* Reports progress, along with the randam password if possible.
+* Reports progress, along with the random password if possible.
 
 
 

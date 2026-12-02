@@ -359,7 +359,7 @@ services:
       - "${WEBUI_PORT}:${WEBUI_PORT}"
 
     volumes:
-      - ${DOWNLOAD_PATH}:/data
+      - ${DOWNLOAD_PATH}:${DOWNLOAD_PATH}
       - ./config:/config
       - /etc/localtime:/etc/localtime:ro
 
@@ -563,13 +563,14 @@ main() {
     start_seedbox
 
     log "Configuration:"
-    log "  User:          ${SEEDBOX_USER}"
-    log "  Install dir:   ${INSTALL_DIR}"
-    log "  Downloads:      ${DOWNLOAD_PATH}"
-    log "  VPN provider:   ${VPN_PROVIDER}"
-    log "  VPN client:     ${VPN_CLIENT}"
-    log "  WebUI port:     ${WEBUI_PORT}"
-    log "  LAN network:    ${LAN_NETWORK}"
+    log "  User:                ${SEEDBOX_USER}"
+    log "  Install dir:         ${INSTALL_DIR}"
+    log "  Host Downloads:      ${DOWNLOAD_PATH}"
+    log "  Container Downloads: ${DOWNLOAD_PATH}"
+    log "  VPN provider:        ${VPN_PROVIDER}"
+    log "  VPN client:          ${VPN_CLIENT}"
+    log "  WebUI port:          ${WEBUI_PORT}"
+    log "  LAN network:         ${LAN_NETWORK}"
 
     # Report qBittorrent WebUI credentials from the current startup
     SUPERVISORD_LOG="${INSTALL_DIR}/config/supervisord.log"
@@ -577,7 +578,7 @@ main() {
     WEBUI_PASSWORD=""
 
     log "Waiting for WebUI credentials..."
-    log "This can take some time as we need to wait for VPN to be established."
+    printf "[INFO] This can take some time as we need to wait for VPN to be established."
     for ((i=1; i<=500; i++)); do
         if [[ -f "$SUPERVISORD_LOG" ]]; then
             NEW_STARTUP_LOG=$(tail -n +"$((STARTUP_LOG_LINES + 1))" "$SUPERVISORD_LOG")
@@ -610,3 +611,4 @@ main() {
 }
 
 main "$@"
+

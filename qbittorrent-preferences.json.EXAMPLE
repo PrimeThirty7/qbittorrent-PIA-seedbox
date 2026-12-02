@@ -1,0 +1,6 @@
+{
+	"queueing_enabled": false,
+	"save_path": "/mnt/downloads",
+	"temp_path": "/mnt/downloads/.tmp"
+}
+

@@ -1,6 +1,11 @@
 # qbittorrent-PIA-seedbox Deployement Script
 
-This script has been written for Debian or Ubuntu based virtual hosts running on an Unraid server. It uses the excellent https://github.com/binhex/arch-qbittorrentvpn and aims to simplify deployement including PIA VPN access. Using a dedicated VM rather than docker provides an easy approach to avoid configuration clashes between multiple docker images, all be it with slightly higher overhead.
+The main script deploy-seedbox.sh has been written for Debian or Ubuntu based virtual hosts running on an Unraid server. It uses the excellent https://github.com/binhex/arch-qbittorrentvpn and aims to simplify deployement including PIA VPN access. Using a dedicated VM rather than docker provides an easy approach to avoid configuration clashes between multiple docker images, all be it with slightly higher overhead.
+
+A few other supporting scripts are included to address specific tasks if required.
+* qbt-admin-password.sh - will report the last random password generated for the admin user of the Qbittorrent GUI.  Ocassionally the deployement script has taken a bit longer than expected to report this password to the user. This is because the password isn't output until after the total deployment and connection to the VPN provider has been completed. This usually completes without issue in the 300 seconds max time the script will wait. Of course, as soon as the password is available it should be changed to one of your choice.
+* configure-qbittorrent.sh - will apply configuration from a provided json file through the web API. An example json file is provided, but the individual options are not discussed further here.
+* report-qbittorrent.sh - will report the API settings as they are configured now, this can be useful in finding the parameter you wish to ammend.
 
 ## Requirements
 As this is a specific tool, it does make some assumptions and has requirements.

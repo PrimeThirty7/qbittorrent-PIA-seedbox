@@ -1,5 +1,7 @@
 # Only the basics are here for now.
 
+This script has been written for Debian or Ubuntu based virtual hosts running on an Unraid server. It uses the [https://github.com/binhex/arch-qbittorrentvpn|excellent Binhex Arch-Qbittorrentcpn container]
+
 ## Pre-requisites
 This script has been written for Debian or Ubuntu based virtual hosts running on an Unraid server.
 
